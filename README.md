@@ -1,0 +1,289 @@
+# cdev - Claude Development CLI Tool
+
+🚀 **Autonomous project builder using Claude Code with bypass permissions**
+
+`cdev` is a powerful command-line tool that leverages Claude Code's trusted execution mode to build complete projects autonomously. Simply describe what you want to build, and `cdev` will create the entire project structure, install dependencies, and set up everything you need.
+
+## ✨ Features
+
+- 🤖 **Autonomous Project Building** - Describe your project, get a complete implementation
+- 🔓 **Trusted Execution** - Uses Claude Code's bypass permissions for full automation  
+- 📦 **Multi-Framework Support** - Next.js, React, Express, Python, and more
+- ⚡ **Zero Configuration** - Works out of the box after installation
+- 🛡️ **Built-in Safety** - Dependency checking and validation
+- 📊 **Project Analytics** - Shows project structure and next steps
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Method 1: One-line install (recommended)
+curl -sSL https://raw.githubusercontent.com/yourusername/cdev/main/install.sh | bash
+
+# Method 2: Manual install
+git clone https://github.com/yourusername/cdev.git
+cd cdev
+./cdev install
+```
+
+### Basic Usage
+
+```bash
+# Build a Next.js application
+cdev build "Next.js app with TypeScript and Tailwind" ./my-app
+
+# Create an Express API
+cdev build "Express.js REST API with user authentication" ./api-server
+
+# Build a React dashboard
+cdev build "React dashboard with charts and dark mode" ./dashboard
+
+# Create a Python web app
+cdev build "Flask app with database and user management" ./flask-app
+```
+
+## 📖 Commands
+
+### Core Commands
+
+```bash
+cdev build "<description>" <directory>    # Build a complete project
+cdev install                             # Install cdev globally
+cdev doctor                              # Check installation and dependencies
+cdev version                             # Show version information
+cdev help                                # Show help
+```
+
+### Examples
+
+```bash
+# Web Applications
+cdev build "E-commerce site with cart and payment" ./shop-app
+cdev build "Blog with markdown support and CMS" ./blog
+cdev build "Real-time chat application" ./chat-app
+
+# APIs & Backend
+cdev build "GraphQL API with authentication" ./gql-api
+cdev build "Microservice with Docker setup" ./microservice
+cdev build "WebSocket server for real-time updates" ./ws-server
+
+# Tools & Utilities
+cdev build "CLI tool for file processing" ./file-tool
+cdev build "GitHub action for automated testing" ./gh-action
+cdev build "VS Code extension for productivity" ./vscode-ext
+```
+
+## 🏗️ Supported Project Types
+
+| Type | Framework | Features |
+|------|-----------|----------|
+| **Frontend** | Next.js, React, Vue | TypeScript, Tailwind, Routing |
+| **Backend** | Express, Fastify, Nest | REST/GraphQL APIs, Auth |
+| **Full-Stack** | Next.js, MERN, T3 | Database, Authentication |
+| **Mobile** | React Native, Expo | Cross-platform, Navigation |
+| **Python** | Flask, FastAPI, Django | Web apps, APIs, Scripts |
+| **Static** | HTML/CSS/JS, Astro | Landing pages, Documentation |
+
+## ⚙️ Requirements
+
+- **Claude Code** (https://claude.ai/code) - Required for AI-powered building
+- **Bash 4.0+** - Shell environment 
+- **Internet Connection** - For downloading dependencies
+- **Node.js** (optional) - For JavaScript/TypeScript projects
+- **Python** (optional) - For Python projects
+
+## 📁 Project Structure
+
+After installation, `cdev` creates the following structure:
+
+```
+~/.cdev/
+├── bin/cdev              # Main executable
+├── config/
+│   └── settings.conf     # Configuration file
+├── logs/                 # Execution logs
+├── VERSION              # Installed version
+└── INSTALLED            # Installation timestamp
+```
+
+## 🔧 Configuration
+
+Edit `~/.cdev/config/settings.conf`:
+
+```bash
+# cdev configuration
+CDEV_DEFAULT_TIMEOUT=300000     # 5 minutes default timeout
+CDEV_LOG_LEVEL=info             # Logging level
+CDEV_AUTO_INSTALL_DEPS=true     # Auto-install project dependencies
+```
+
+## 🛠️ Advanced Usage
+
+### Custom Timeouts
+
+```bash
+# For large projects that need more time
+cdev build "Complex enterprise application" ./big-app 600000  # 10 minutes
+```
+
+### Environment Variables
+
+```bash
+export CDEV_LOG_LEVEL=debug     # Enable debug logging
+export CDEV_HOME=/custom/path   # Custom installation directory
+```
+
+### Integration with CI/CD
+
+```bash
+# In your CI pipeline
+cdev doctor                     # Verify installation
+cdev build "$PROJECT_SPEC" ./build-output
+```
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+**`claude` command not found:**
+```bash
+# Install Claude Code first
+# Visit: https://claude.ai/code
+cdev doctor  # Check installation status
+```
+
+**Permission denied:**
+```bash
+chmod +x ~/.cdev/bin/cdev
+source ~/.bashrc  # or restart terminal
+```
+
+**Project not building correctly:**
+```bash
+# Check logs for errors
+ls ~/.cdev/logs/
+
+# Try with more specific description
+cdev build "Next.js 15 app with App Router and TypeScript" ./my-app
+```
+
+### Health Check
+
+```bash
+cdev doctor
+```
+
+Output should show:
+- ✅ Binary: Found
+- ✅ PATH: Configured  
+- ✅ Claude Code: Available
+- ✅ jq: Available (optional)
+
+## 🤝 Contributing
+
+We welcome contributions! Here's how to get started:
+
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+3. **Make your changes**: Follow the existing code style
+4. **Test thoroughly**: `./cdev doctor && ./cdev build "test app" /tmp/test`
+5. **Submit a pull request**: Describe your changes clearly
+
+### Development Setup
+
+```bash
+git clone https://github.com/yourusername/cdev.git
+cd cdev
+./cdev doctor  # Check dependencies
+./cdev build "test project" /tmp/test-build  # Test functionality
+```
+
+## 📝 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## 🌟 Examples Gallery
+
+### Next.js E-commerce
+
+```bash
+cdev build "Next.js 15 e-commerce with Stripe, auth, and admin dashboard" ./store
+```
+
+**Creates:**
+- Complete Next.js application with App Router
+- Stripe payment integration
+- User authentication system  
+- Admin dashboard for product management
+- TypeScript and Tailwind CSS setup
+
+### Express.js API
+
+```bash
+cdev build "Express API with JWT auth, MongoDB, rate limiting, and Swagger docs" ./api
+```
+
+**Creates:**
+- RESTful API with Express.js
+- JWT-based authentication
+- MongoDB integration with Mongoose
+- API rate limiting middleware
+- Swagger documentation setup
+- Environment configuration
+
+### React Dashboard
+
+```bash
+cdev build "React admin dashboard with charts, tables, dark mode, and responsive design" ./dashboard
+```
+
+**Creates:**
+- Modern React application with hooks
+- Interactive charts and data visualization
+- Data tables with sorting/filtering
+- Dark/light mode toggle
+- Fully responsive design
+- Component library setup
+
+## 🎯 Roadmap
+
+- [ ] **Plugin System** - Extensible architecture for custom builders
+- [ ] **Templates** - Pre-built project templates for common use cases  
+- [ ] **Multi-language** - Support for more programming languages
+- [ ] **Cloud Deployment** - Automatic deployment to popular platforms
+- [ ] **Team Collaboration** - Shared project configurations
+- [ ] **Performance Metrics** - Build time and success rate tracking
+
+## 💡 Tips & Best Practices
+
+### Writing Effective Descriptions
+
+**Good:**
+```bash
+cdev build "Next.js 15 blog with MDX, syntax highlighting, and SEO optimization" ./blog
+```
+
+**Better:**
+```bash  
+cdev build "Next.js 15 blog using App Router, MDX for content, Prism.js syntax highlighting, next-seo for SEO, Tailwind for styling, and dark mode support" ./blog
+```
+
+### Project Organization
+
+- Use descriptive directory names
+- Specify framework versions when needed
+- Include key features in descriptions
+- Mention styling preferences (Tailwind, styled-components, etc.)
+
+### Performance Optimization
+
+- Use SSD storage for faster builds
+- Close unnecessary applications during builds
+- Consider using `timeout` parameter for large projects
+
+---
+
+**Built with ❤️ using Claude Code**
+
+*Transform ideas into code with the power of AI! 🚀*
