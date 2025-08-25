@@ -100,11 +100,11 @@ TARGET: ${target_dir}
 INSTRUCTIONS:
 1. mkdir -p ${target_dir} && cd ${target_dir}
 2. Complete the ENTIRE task including ALL files
-3. For web projects: Create complete file structure
-4. For Node.js: Use npm init and install dependencies  
-5. For Next.js: Use 'npx create-next-app@latest . --yes --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --use-npm'
-6. Create ALL necessary source files, not just package.json
-7. Ensure the main application files exist
+3. Choose appropriate tools, frameworks, and languages based on the task description
+4. Install ALL necessary dependencies and tools
+5. Create complete project structure with ALL source files
+6. Configure build systems, package managers, and development environments
+7. Ensure the project is ready to run with proper entry points
 
 EXECUTE NOW WITHOUT CONFIRMATION."
     
@@ -136,8 +136,13 @@ show_project_summary() {
         echo -e "\n${YELLOW}Project Structure:${NC}"
         find "${target_dir}" -maxdepth 2 -type f \( \
             -name "*.js" -o -name "*.ts" -o -name "*.tsx" -o \
-            -name "*.json" -o -name "*.md" -o -name "*.html" \
-            \) ! -path "*/node_modules/*" | sort | head -15 | sed 's|^|  |'
+            -name "*.py" -o -name "*.go" -o -name "*.rs" -o \
+            -name "*.java" -o -name "*.cs" -o -name "*.cpp" -o \
+            -name "*.swift" -o -name "*.kt" -o -name "*.php" -o \
+            -name "*.rb" -o -name "*.dart" -o -name "*.json" -o \
+            -name "*.yaml" -o -name "*.yml" -o -name "*.toml" -o \
+            -name "*.md" -o -name "*.html" -o -name "Dockerfile" \
+            \) ! -path "*/node_modules/*" ! -path "*/target/*" ! -path "*/.git/*" | sort | head -15 | sed 's|^|  |'
         
         # Show package.json info if available
         if [[ -f "${target_dir}/package.json" ]]; then
@@ -154,7 +159,7 @@ show_project_summary() {
         echo -e "\n${CYAN}${BOLD}Next Steps:${NC}"
         echo "  cd ${target_dir}"
         
-        # Determine appropriate run command
+        # Determine appropriate run command based on project type
         if [[ -f "${target_dir}/package.json" ]]; then
             if grep -q '"dev"' "${target_dir}/package.json" 2>/dev/null; then
                 echo "  npm run dev"
@@ -163,8 +168,18 @@ show_project_summary() {
             else
                 echo "  npm install && npm start"
             fi
+        elif [[ -f "${target_dir}/Cargo.toml" ]]; then
+            echo "  cargo run"
+        elif [[ -f "${target_dir}/go.mod" ]]; then
+            echo "  go run ."
+        elif [[ -f "${target_dir}/requirements.txt" ]] || [[ -f "${target_dir}/pyproject.toml" ]]; then
+            echo "  python main.py  # or python app.py"
+        elif [[ -f "${target_dir}/Makefile" ]]; then
+            echo "  make run  # or make"
+        elif [[ -f "${target_dir}/docker-compose.yml" ]]; then
+            echo "  docker-compose up"
         else
-            echo "  # Follow project-specific instructions"
+            echo "  # Follow project-specific instructions in README"
         fi
         echo ""
     fi
@@ -331,18 +346,18 @@ ${YELLOW}${BOLD}COMMANDS:${NC}
   ${GREEN}help${NC}                          Show this help
 
 ${YELLOW}${BOLD}EXAMPLES:${NC}
-  cdev build "Next.js app with TypeScript" ./my-app
-  cdev build "Express API with MongoDB" ./api-server
-  cdev build "React dashboard with Tailwind" ./dashboard
-  cdev build "Python Flask app" ./flask-app
+  cdev build "Go REST API with PostgreSQL" ./api-server  
+  cdev build "Rust CLI tool with clap" ./cli-tool
+  cdev build "Flutter mobile app" ./mobile-app
+  cdev build "Django web app with Redis" ./web-app
 
 ${YELLOW}${BOLD}PROJECT TYPES:${NC}
-  • Next.js applications (with TypeScript, Tailwind)
-  • React applications (SPA, with routing)
-  • Express.js APIs (REST, GraphQL)
-  • Node.js utilities and CLI tools
-  • Python web applications
-  • Static websites (HTML, CSS, JS)
+  • Web: Next.js, React, Django, Flask, Express, Go, Rust
+  • Mobile: Flutter, React Native, SwiftUI, Kotlin
+  • Desktop: Electron, Tauri, Qt, GTK, .NET
+  • Games: Unity, Godot, Unreal, Pygame
+  • DevOps: Docker, Kubernetes, Terraform
+  • Any language/framework you can describe!
 
 ${YELLOW}${BOLD}INSTALLATION:${NC}
   1. Download: curl -sSL https://raw.githubusercontent.com/yourusername/cdev/main/cdev | bash -s install

@@ -30,17 +30,21 @@ cd cdev
 ### 基本的な使用方法
 
 ```bash
-# Next.jsアプリケーションを構築
+# Webアプリケーション
 cdev build "TypeScriptとTailwindを使ったNext.jsアプリ" ./my-app
+cdev build "PostgreSQLとJWT認証付きGo REST API" ./api-server
 
-# Express APIを作成
-cdev build "ユーザー認証機能付きExpress.js REST API" ./api-server
+# モバイルアプリケーション
+cdev build "Firebase連携Flutter クロスプラットフォームアプリ" ./mobile-app
+cdev build "ナビゲーションと状態管理付きReact Nativeアプリ" ./rn-app
 
-# Reactダッシュボードを構築
-cdev build "チャートとダークモード機能付きReactダッシュボード" ./dashboard
+# デスクトップアプリケーション
+cdev build "自動更新機能付きElectronデスクトップアプリ" ./desktop-app
+cdev build "モダンUI付きRust Tauriアプリ" ./tauri-app
 
-# Python Webアプリを作成
-cdev build "データベースとユーザー管理機能付きFlaskアプリ" ./flask-app
+# システムツール
+cdev build "サブコマンドと設定機能付きGo CLIツール" ./cli-tool
+cdev build "pandas使用Pythonデータ処理スクリプト" ./data-processor
 ```
 
 ## 📖 コマンド
@@ -59,31 +63,42 @@ cdev help                             # ヘルプを表示
 
 ```bash
 # Webアプリケーション
-cdev build "カート機能と決済機能付きECサイト" ./shop-app
-cdev build "MarkdownサポートとCMS機能付きブログ" ./blog
-cdev build "リアルタイムチャットアプリケーション" ./chat-app
+cdev build "PostgreSQLとRedis使用Django ECサイト" ./shop-app
+cdev build "ActixとSQLite使用Rust Webサービス" ./blog-api
+cdev build "LiveView使用Phoenix リアルタイムチャット" ./chat-app
 
-# API & バックエンド
-cdev build "認証機能付きGraphQL API" ./gql-api
-cdev build "Docker設定付きマイクロサービス" ./microservice
-cdev build "リアルタイム更新用WebSocketサーバー" ./ws-server
+# モバイル & デスクトップ
+cdev build "Core Data使用SwiftUI iOSアプリ" ./ios-app
+cdev build "Kotlin マルチプラットフォームモバイルアプリ" ./kmp-app
+cdev build "C++使用Qtデスクトップアプリケーション" ./desktop-tool
 
-# ツール & ユーティリティ
-cdev build "ファイル処理用CLIツール" ./file-tool
-cdev build "自動テスト用GitHubアクション" ./gh-action
-cdev build "生産性向上用VS Code拡張機能" ./vscode-ext
+# システム & DevOps
+cdev build "Infrastructure as Code Terraform" ./infra
+cdev build "Docker コンテナ化マイクロサービス" ./service
+cdev build "カスタムDockerイメージ使用GitHubアクション" ./gh-action
+
+# ゲーム & グラフィックス
+cdev build "マルチプレイヤー機能付きUnity 3Dゲーム" ./game
+cdev build "物理演算付きGodot 2Dプラットフォーマー" ./platformer
+cdev build "C++使用OpenGLグラフィックスデモ" ./graphics
 ```
 
-## 🏗️ サポートするプロジェクトタイプ
+## 🏗️ プロジェクトタイプ（制限なし！）
 
-| タイプ | フレームワーク | 特徴 |
-|--------|---------------|------|
-| **フロントエンド** | Next.js, React, Vue | TypeScript, Tailwind, ルーティング |
-| **バックエンド** | Express, Fastify, Nest | REST/GraphQL API, 認証 |
-| **フルスタック** | Next.js, MERN, T3 | データベース, 認証機能 |
-| **モバイル** | React Native, Expo | クロスプラットフォーム, ナビゲーション |
-| **Python** | Flask, FastAPI, Django | Webアプリ, API, スクリプト |
-| **静的サイト** | HTML/CSS/JS, Astro | ランディングページ, ドキュメント |
+**cdevはあらゆるタイプのプロジェクトを構築できます** - 作りたいものを説明するだけ！以下は人気の例です：
+
+| カテゴリ | 言語・フレームワーク | 例 |
+|----------|----------------------|-----|
+| **フロントエンド** | React, Vue, Angular, Svelte, Next.js | SPA, ダッシュボード, ランディングページ |
+| **バックエンド** | Node.js, Python, Go, Rust, Java, C# | API, マイクロサービス, Webサーバー |
+| **モバイル** | React Native, Flutter, Kotlin, Swift | iOS/Androidアプリ, クロスプラットフォーム |
+| **デスクトップ** | Electron, Tauri, GTK, Qt, .NET | クロスプラットフォームデスクトップアプリ |
+| **ゲーム** | Unity, Godot, Pygame, Rust/Bevy | 2D/3Dゲーム, ゲームエンジン |
+| **機械学習/AI** | Python, TensorFlow, PyTorch, R | 機械学習, データサイエンス |
+| **DevOps** | Docker, Kubernetes, Terraform | インフラ, 自動化 |
+| **ブロックチェーン** | Solidity, Web3, Rust, Go | スマートコントラクト, DApps |
+
+**これらに限定されません** - cdevはあなたの説明に基づいてあらゆる技術スタックに対応します！
 
 ## ⚙️ 必要環境
 

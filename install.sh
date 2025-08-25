@@ -51,7 +51,7 @@ install_cdev() {
     echo -e "${YELLOW}Quick Start:${NC}"
     echo "  1. Restart terminal or run: source ~/.bashrc"
     echo "  2. Test: cdev --version"
-    echo "  3. Build: cdev build 'Next.js app' ./my-app"
+    echo "  3. Build: cdev build 'Go REST API with PostgreSQL' ./my-api"
 }
 
 # Check if running as install script

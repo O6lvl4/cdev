@@ -30,17 +30,21 @@ cd cdev
 ### Basic Usage
 
 ```bash
-# Build a Next.js application
+# Web applications
 cdev build "Next.js app with TypeScript and Tailwind" ./my-app
+cdev build "Go REST API with PostgreSQL and JWT auth" ./api-server
 
-# Create an Express API
-cdev build "Express.js REST API with user authentication" ./api-server
+# Mobile applications  
+cdev build "Flutter cross-platform mobile app with Firebase" ./mobile-app
+cdev build "React Native app with navigation and state management" ./rn-app
 
-# Build a React dashboard
-cdev build "React dashboard with charts and dark mode" ./dashboard
+# Desktop applications
+cdev build "Electron desktop app with auto-updater" ./desktop-app
+cdev build "Rust desktop app with Tauri and modern UI" ./tauri-app
 
-# Create a Python web app
-cdev build "Flask app with database and user management" ./flask-app
+# System tools
+cdev build "CLI tool in Go with subcommands and config" ./cli-tool
+cdev build "Python data processing script with pandas" ./data-processor
 ```
 
 ## 📖 Commands
@@ -59,31 +63,42 @@ cdev help                                # Show help
 
 ```bash
 # Web Applications
-cdev build "E-commerce site with cart and payment" ./shop-app
-cdev build "Blog with markdown support and CMS" ./blog
-cdev build "Real-time chat application" ./chat-app
+cdev build "Django e-commerce with PostgreSQL and Redis" ./shop-app
+cdev build "Rust web service with Actix and SQLite" ./blog-api
+cdev build "Phoenix real-time chat with LiveView" ./chat-app
 
-# APIs & Backend
-cdev build "GraphQL API with authentication" ./gql-api
-cdev build "Microservice with Docker setup" ./microservice
-cdev build "WebSocket server for real-time updates" ./ws-server
+# Mobile & Desktop
+cdev build "SwiftUI iOS app with Core Data" ./ios-app
+cdev build "Kotlin multiplatform mobile app" ./kmp-app
+cdev build "Qt desktop application with C++" ./desktop-tool
 
-# Tools & Utilities
-cdev build "CLI tool for file processing" ./file-tool
-cdev build "GitHub action for automated testing" ./gh-action
-cdev build "VS Code extension for productivity" ./vscode-ext
+# System & DevOps
+cdev build "Terraform infrastructure as code" ./infra
+cdev build "Docker containerized microservice" ./service
+cdev build "GitHub action with custom Docker image" ./gh-action
+
+# Games & Graphics
+cdev build "Unity 3D game with multiplayer" ./game
+cdev build "Godot 2D platformer with physics" ./platformer
+cdev build "OpenGL graphics demo in C++" ./graphics
 ```
 
-## 🏗️ Supported Project Types
+## 🏗️ Project Types (No Limitations!)
 
-| Type | Framework | Features |
-|------|-----------|----------|
-| **Frontend** | Next.js, React, Vue | TypeScript, Tailwind, Routing |
-| **Backend** | Express, Fastify, Nest | REST/GraphQL APIs, Auth |
-| **Full-Stack** | Next.js, MERN, T3 | Database, Authentication |
-| **Mobile** | React Native, Expo | Cross-platform, Navigation |
-| **Python** | Flask, FastAPI, Django | Web apps, APIs, Scripts |
-| **Static** | HTML/CSS/JS, Astro | Landing pages, Documentation |
+**cdev can build ANY type of project** - just describe what you want! Here are some popular examples:
+
+| Category | Languages & Frameworks | Examples |
+|----------|------------------------|----------|
+| **Frontend** | React, Vue, Angular, Svelte, Next.js | SPAs, dashboards, landing pages |
+| **Backend** | Node.js, Python, Go, Rust, Java, C# | APIs, microservices, web servers |
+| **Mobile** | React Native, Flutter, Kotlin, Swift | iOS/Android apps, cross-platform |
+| **Desktop** | Electron, Tauri, GTK, Qt, .NET | Cross-platform desktop applications |
+| **Games** | Unity, Godot, Pygame, Rust/Bevy | 2D/3D games, game engines |
+| **ML/AI** | Python, TensorFlow, PyTorch, R | Machine learning, data science |
+| **DevOps** | Docker, Kubernetes, Terraform | Infrastructure, automation |
+| **Blockchain** | Solidity, Web3, Rust, Go | Smart contracts, DApps |
+
+**Not limited to these** - cdev adapts to any technology stack based on your description!
 
 ## ⚙️ Requirements
 
